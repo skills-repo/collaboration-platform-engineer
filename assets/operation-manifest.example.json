@@ -1,0 +1,32 @@
+{
+  "platform": "lark",
+  "operation": "write",
+  "target": {
+    "type": "record",
+    "id": "rec_demo_001",
+    "container": "base_demo_001"
+  },
+  "identity": {
+    "type": "user",
+    "source": "--as user"
+  },
+  "change_summary": "更新多维表格中的一条状态记录",
+  "rollback_plan": "回读原字段值，失败时按原值写回",
+  "known_unknowns": [
+    "公式字段由平台计算，不在本操作内修改"
+  ],
+  "verifications": {
+    "l1_structure": {
+      "status": "done",
+      "evidence": "字段 schema 与目标坐标已回读"
+    },
+    "l2_readback": {
+      "status": "done",
+      "evidence": "写入后重新读取 rec_demo_001，状态一致"
+    },
+    "l3_live": {
+      "status": "skip",
+      "skip_reason": "单条可逆写入，已获用户确认"
+    }
+  }
+}

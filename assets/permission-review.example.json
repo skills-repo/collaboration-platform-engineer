@@ -1,0 +1,33 @@
+{
+  "platform": "wecom",
+  "review_type": "permission_and_scope",
+  "resource": {
+    "type": "smartsheet",
+    "id": "doc_demo_001",
+    "sheet_id": "sheet_demo_001"
+  },
+  "identity": {
+    "type": "user",
+    "source": "wecom-cli identity whoami"
+  },
+  "credential_handling": {
+    "source": "environment variable only",
+    "written_to_disk": false,
+    "echoed_in_logs": false
+  },
+  "requested_scope": [
+    "read records",
+    "update one record"
+  ],
+  "resource_acl": {
+    "current_members": ["reviewer_a"],
+    "planned_changes": [],
+    "least_privilege_review": "done"
+  },
+  "findings": [],
+  "known_unknowns": [],
+  "evidence": {
+    "readback": "字段与成员列表已回读，未发现越权范围",
+    "approval": "用户已确认单条写入范围"
+  }
+}
